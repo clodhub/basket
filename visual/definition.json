@@ -1,0 +1,36 @@
+{
+  "id": "com.clodhub.basket",
+  "name": "Basket",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/basket",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "basket",
+      "name": "Basket",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/basket",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": [
+    {
+      "id": "gapMinutes",
+      "name": "Gapminutes",
+      "type": "number",
+      "required": false,
+      "secret": false,
+      "default": 5
+    },
+    {
+      "id": "maximumLines",
+      "name": "Maximumlines",
+      "type": "number",
+      "required": false,
+      "secret": false,
+      "default": 20
+    }
+  ]
+}

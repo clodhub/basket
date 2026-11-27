@@ -1,0 +1,281 @@
+{
+  "name": "basket",
+  "version": "0.1.0",
+  "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
+  "title": "Basket",
+  "description": "The basket of a booking page: lines of an item and a length added and removed in the browser, totals with a gap between items, a snapshot for React, saved text to keep it across visits, and the server's reading of the lines a request posts.",
+  "facilities": [
+    {
+      "id": "basket",
+      "description": "Keep a basket of booking lines in the page with totals and change notification, save and restore it, and read posted lines on the server"
+    }
+  ],
+  "provides": [
+    {
+      "id": "basket",
+      "type": "com.clodhub/basket",
+      "version": "1.0.0",
+      "path": "interfaces/basket.json"
+    }
+  ],
+  "requires": [],
+  "collect": [
+    {
+      "id": "gapMinutes",
+      "type": "integer",
+      "grammar": "integer",
+      "required": false,
+      "secret": false,
+      "default": 5
+    },
+    {
+      "id": "maximumLines",
+      "type": "integer",
+      "grammar": "integer",
+      "required": false,
+      "secret": false,
+      "default": 20
+    }
+  ],
+  "dependencies": [],
+  "tools": {
+    "node": "26.5"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ]
+    }
+  ],
+  "templates": [
+    "implementation/web/settings.ts"
+  ],
+  "text": {
+    "purpose": "A customer books one or more items in one visit: a 60-minute massage and a 45-minute facial. The reserve page keeps them in a basket: `createBasket` (or `restoreBasket` from the text the page saved in localStorage) gives lines with ids, `add` and `remove`, totals whose length counts a gap between items (`gapMinutes`, 5 in the source), a limit on the number of lines, `subscribe` and a `snapshot` that stays the same object until a change, which is what React's `useSyncExternalStore` needs. On the server `parseRequestedLines` reads what the page posts, keeping only item slugs and lengths: prices always come from the catalogue.",
+    "userInputs": "`gapMinutes` is the time between two items of one visit, counted in the total length the calendar must have free (default 5). `maximumLines` is the most lines a basket and a request may have (default 20).",
+    "integration": "In the reserve page (a client component), from `components/<slot>/web/index.ts`: `const basket = restoreBasket(localStorage.getItem(key))`, `basket.subscribe(() => localStorage.setItem(key, basket.serialise()))`, and `useSyncExternalStore(basket.subscribe, basket.snapshot, () => emptySnapshot)` with `emptySnapshot = restoreBasket(null).snapshot()` for the server render. The page posts `basket.lines()`; the reservation route, from `components/<slot>/server/index.ts`, reads them with `parseRequestedLines` (the request's `items`) and the reservations component takes the module with the installed `gapMinutes` to total the length with `totalMinutes`.",
+    "infrastructure": "No service or account: pure functions and a small store in the application's own code, in the browser and on the server. The page keeps the saved text in the browser's localStorage.",
+    "verification": "`tests/web.test.ts` checks the settings template, that the server entry module is the web one, the source's totals and gap, adding, removing and clearing with injected and random ids, refusals and the line limit, subscription and the stable frozen snapshot, saving and restoring with invalid text and lines, starting lines, the reserve route's reading of posted lines with the source's loopholes closed, and the example. The class suite (`classes/basket-class/check.mjs`) checks the same contract in both entry modules.",
+    "scenarios": "A visitor to Example Studio adds a Relaxing Massage of 60 minutes (€75) and a Deep Facial of 60 minutes (€80): the page shows 2 items, 125 minutes, €155, and still shows them after a reload. The reserve route reads the two slugs and lengths, prices them from the catalogue and asks the calendar for 125 free minutes.",
+    "updates": "Patch updates replace the files only; the component keeps no data on the server. The page's saved text carries `format: 1`; a version that changes it reads other text as an empty basket."
+  },
+  "agentInstructions": "Select this component for the basket slot of a shop that takes bookings. Leave `gapMinutes` at 5 unless the owner needs more time between items, and `maximumLines` at 20. Connect the provided `basket` to the reservations component, which takes the module and the installed `gapMinutes`. The reserve page imports the web entry module; the reservation route the server one.",
+  "developerInstructions": "Nothing to supply. Keep one basket per page with `restoreBasket` and save it on every change with `subscribe`; render from `snapshot()` through `useSyncExternalStore`. Post `basket.lines()` with the reservation and read them on the server with `parseRequestedLines`; never charge the posted prices.",
+  "suitability": {
+    "format": 1,
+    "jobs": [
+      "basket"
+    ],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": [
+          "any"
+        ],
+        "compliance": []
+      }
+    ],
+    "notes": "A library of pure functions and an in-page store: it runs wherever the shop's code runs and has no provider."
+  },
+  "infrastructure": {
+    "accounts": [],
+    "deployedReason": "No deployed service: an in-page store and pure functions in the application's own browser and server code."
+  },
+  "modules": {
+    "web": "web/index.ts",
+    "server": "server/index.ts"
+  },
+  "toolchains": {
+    "server": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ],
+    "web": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/basket/issues",
+    "repository": "https://github.com/clodhub/basket",
+    "updates": {
+      "source": "https://github.com/clodhub/basket/releases",
+      "strategy": "manual"
+    }
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/basket-class",
+        "version": "1.0.0",
+        "digest": "305f2f5ca870ce30baa8c0308107958321c814ce59e2db72505a417fdeaa23df"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/basket-class",
+        "version": "1.0.0",
+        "title": "Basket",
+        "summary": "A booking basket kept in the page, with totals, change notification and saved text, and the server's reading of posted lines",
+        "category": "commerce/orders",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/basket",
+            "version": "1.0.0",
+            "path": "classes/basket-class/basket.json",
+            "modules": {
+              "web": [
+                "web/index.ts"
+              ],
+              "server": [
+                "server/index.ts"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {
+            "gapMinutes": {
+              "type": "integer"
+            },
+            "maximumLines": {
+              "type": "integer"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/basket-class/basket.json",
+            "digest": "799037544fa1cdf9cc88995573d2015122e7c664a422dac15e0659778d7512bf"
+          },
+          {
+            "path": "classes/basket-class/check.mjs",
+            "digest": "2efdf884d6ff6c4327488319b202414c57c58015d9d2e13761af231c278afb54"
+          },
+          {
+            "path": "classes/basket-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/basket-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/basket-class/check.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/basket-class",
+      "version": "1.0.0",
+      "digest": "305f2f5ca870ce30baa8c0308107958321c814ce59e2db72505a417fdeaa23df"
+    }
+  ],
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": [],
+  "supportedPlatforms": [
+    "server",
+    "web"
+  ],
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "platforms": [
+    "server",
+    "web"
+  ]
+}

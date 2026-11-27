@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "basket-connected",
+  "title": "Basket: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.basket",
+      "name": "Basket",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/basket",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "basket",
+          "name": "Basket",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/basket",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": [
+        {
+          "id": "gapMinutes",
+          "name": "Gapminutes",
+          "type": "number",
+          "required": false,
+          "secret": false,
+          "default": 5
+        },
+        {
+          "id": "maximumLines",
+          "name": "Maximumlines",
+          "type": "number",
+          "required": false,
+          "secret": false,
+          "default": 20
+        }
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "basket",
+          "name": "Basket",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/basket",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Basket",
+      "definition": "com.clodhub.basket",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "basket"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "basket"
+      }
+    }
+  ]
+}
