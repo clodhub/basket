@@ -14,4 +14,4 @@ Reference revision: `219d7dc979278f850fe0efd83c5e11eee26c3217` of `george-mcinty
 - `implementation/web/settings.ts`: new; the settings template clod renders at install.
 - `implementation/web/index.ts`, `implementation/server/index.ts`: new; the entry modules (the server's is the web one).
 - `tests/web.test.ts`: new; the source's totals and the reserve route's reading of lines (named in the test names) against the component.
-- `examples/consumer.ts`: new, with Example Studio's items.
+- `examples/consumer.ts`: new, with Example Shop's items.

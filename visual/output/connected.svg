@@ -23,7 +23,7 @@
 <text xml:space="preserve" text-anchor="start" x="44" y="-181.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Component | Example definition</text>
 <text xml:space="preserve" text-anchor="start" x="98" y="-171.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Basket</text>
 <text xml:space="preserve" text-anchor="start" x="49.62" y="-161.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">pkg:clod/com.clodhub/basket</text>
-<text xml:space="preserve" text-anchor="start" x="64.62" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.1.0</text>
+<text xml:space="preserve" text-anchor="start" x="64.62" y="-151.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.2.0</text>
 <text xml:space="preserve" text-anchor="start" x="9" y="-123" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">INPUTS</text>
 <text xml:space="preserve" text-anchor="start" x="159.25" y="-123" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">OUTPUTS</text>
 <polygon fill="#222b3a" stroke="none" points="3,-53 3,-113 60,-113 60,-53 3,-53"/>

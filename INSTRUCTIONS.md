@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for the basket slot of a shop that takes bookings. Leave `gapMinutes` at 5 unless the owner needs more time between items, and `maximumLines` at 20. Connect the provided `basket` to the reservations component, which takes the module and the installed `gapMinutes`. The reserve page imports the web entry module; the reservation route the server one.
 
-- Select package `pkg:clod/com.clodhub/basket` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/basket` version `0.2.0`.
 - Settings to configure:
   - `gapMinutes` (integer; optional; default `5`)
   - `maximumLines` (integer; optional; default `20`)

@@ -1,7 +1,7 @@
 # Basket component
 
 ## Purpose and facilities
-A customer books one or more items in one visit: a 60-minute massage and a 45-minute facial. The reserve page keeps them in a basket: `createBasket` (or `restoreBasket` from the text the page saved in localStorage) gives lines with ids, `add` and `remove`, totals whose length counts a gap between items (`gapMinutes`, 5 in the source), a limit on the number of lines, `subscribe` and a `snapshot` that stays the same object until a change, which is what React's `useSyncExternalStore` needs. On the server `parseRequestedLines` reads what the page posts, keeping only item slugs and lengths: prices always come from the catalogue.
+A customer books one or more items in one visit: a 60-minute service and a 45-minute one. The reserve page keeps them in a basket: `createBasket` (or `restoreBasket` from the text the page saved in localStorage) gives lines with ids, `add` and `remove`, totals whose length counts a gap between items (`gapMinutes`, 5 in the source), a limit on the number of lines, `subscribe` and a `snapshot` that stays the same object until a change, which is what React's `useSyncExternalStore` needs. On the server `parseRequestedLines` reads what the page posts, keeping only item slugs and lengths: prices always come from the catalogue.
 
 Facilities: `basket` (Keep a basket of booking lines in the page with totals and change notification, save and restore it, and read posted lines on the server).
 
@@ -43,7 +43,7 @@ No service or account: pure functions and a small store in the application's own
 - `node --test tests/web.test.ts` (web, required-local; tools: node 26.5)
 
 ## Scenarios and presentation
-A visitor to Example Studio adds a Relaxing Massage of 60 minutes (€75) and a Deep Facial of 60 minutes (€80): the page shows 2 items, 125 minutes, €155, and still shows them after a reload. The reserve route reads the two slugs and lengths, prices them from the catalogue and asks the calendar for 125 free minutes.
+A visitor to Example Shop adds Example service 1 for 60 minutes (€75) and Example service 2 for 60 minutes (€80): the page shows 2 items, 125 minutes, €155, and still shows them after a reload. The reserve route reads the two slugs and lengths, prices them from the catalogue and asks the calendar for 125 free minutes.
 
 ## Updates and removal
 Patch updates replace the files only; the component keeps no data on the server. The page's saved text carries `format: 1`; a version that changes it reads other text as an empty basket.
